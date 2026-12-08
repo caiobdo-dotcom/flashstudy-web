@@ -1,5 +1,5 @@
 const V = "flash-1.0.0-beta.5";
-const FILES = ["./", "index.html", "icon.png", "manifest.webmanifest"];
+const FILES = ["./", "index.html", "icon.png", "icon-light.png", "icon-dark.png", "manifest.webmanifest"];
 addEventListener("install", (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => skipWaiting())));
 addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => clients.claim())));
 addEventListener("notificationclick", (e) => {
